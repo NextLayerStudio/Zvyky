@@ -50,30 +50,10 @@ const BratislavaKurzy = () => {
                   Cena nezahŕňa správny poplatok za skúšku (kolok 50€) a poplatok za kurz prvej pomoci
                 </p>
 
-                {/* Welcome Price Offer */}
                 <div className="mb-6">
-                  <div className="bg-gradient-to-r from-orange-500 to-red-500 rounded-xl p-3 sm:p-4 text-white shadow-lg relative overflow-hidden">
-                    {/* Mobile: Stacked Layout */}
-                    <div className="flex flex-col sm:hidden gap-2 text-center">
-                      <span className="text-xs font-bold uppercase opacity-90">⚡ Limitovaná ponuka</span>
-                      <h3 className="text-base font-bold uppercase">Uvítacia cena</h3>
-                      <div className="flex items-center justify-center gap-2 mt-1">
-                        <div className="text-lg font-bold line-through opacity-75">{prices.bratislava_B_standard} €</div>
-                        <div className="text-2xl font-extrabold">{prices.bratislava_B_welcome} €</div>
-                      </div>
-                    </div>
-                    
-                    {/* Desktop: Horizontal Layout */}
-                    <div className="hidden sm:flex items-center justify-between gap-4">
-                      <div className="flex flex-col">
-                        <span className="text-xs font-bold uppercase mb-1 opacity-90">⚡ Limitovaná ponuka</span>
-                        <h3 className="text-lg font-bold uppercase">Uvítacia cena</h3>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <div className="text-xl font-bold line-through opacity-75">{prices.bratislava_B_standard} €</div>
-                        <div className="text-3xl font-extrabold">{prices.bratislava_B_welcome} €</div>
-                      </div>
-                    </div>
+                  <div className="w-full flex items-center justify-between gap-4 py-3 sm:py-4 px-4 sm:px-5 border-2 border-gray-200 rounded-xl">
+                    <div className="text-lg sm:text-xl text-black font-extrabold uppercase tracking-wide">Cena</div>
+                    <div className="text-2xl sm:text-3xl font-extrabold text-black">{prices.bratislava_B_standard} €</div>
                   </div>
                 </div>
                 
