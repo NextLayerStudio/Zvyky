@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
 import { useCourseData, type Registration } from '../context/CourseDataContext'
 import { fillZiadostPDF } from '../utils/fillZiadostPDF'
 import VzdelanieNotice from '../components/VzdelanieNotice'
+import { trackEvent } from '../utils/tracking'
 
 interface Props {
   location: 'Malacky' | 'Bratislava'
@@ -174,6 +175,8 @@ const Registracia = ({ location }: Props) => {
   const [submittedPodpisDna, setSubmittedPodpisDna] = useState<string | null>(null)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [vzdelanieOk, setVzdelanieOk] = useState(false)
+  /** Sends zaciatok_vyplnania once per visit to the form. */
+  const startTracked = useRef(false)
 
   useEffect(() => {
     const allowed = COURSE_OPTIONS[location].map(o => o.value)
@@ -188,6 +191,10 @@ const Registracia = ({ location }: Props) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value, type } = e.target
     const checked = type === 'checkbox' ? (e.target as HTMLInputElement).checked : undefined
+    if (!startTracked.current) {
+      startTracked.current = true
+      trackEvent('zaciatok_vyplnania', { pobocka: location, ciel: `kurz ${form.courseType}` })
+    }
     setForm(prev => ({
       ...prev,
       [name]: type === 'checkbox' ? checked : value,
@@ -217,7 +224,10 @@ const Registracia = ({ location }: Props) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     const errs = validate()
-    if (Object.keys(errs).length > 0) { setErrors(errs); window.scrollTo({ top: 0, behavior: 'smooth' }); return }
+    if (Object.keys(errs).length > 0) {
+      trackEvent('prihlaska_chyba', { pobocka: location, ciel: `nevyplnené: ${Object.keys(errs).join(', ')}` })
+      setErrors(errs); window.scrollTo({ top: 0, behavior: 'smooth' }); return
+    }
 
     setSubmitting(true)
     const podpisDna = new Date().toLocaleDateString('sk-SK')
@@ -253,6 +263,7 @@ const Registracia = ({ location }: Props) => {
         zakonnyZastupcaRodneCislo: form.isMinor ? form.zakonnyZastupcaRodneCislo : undefined,
         zakonnyZastupcaSkupina:    form.isMinor ? form.zakonnyZastupcaSkupina    : undefined,
       })
+      trackEvent('prihlaska_odoslana', { pobocka: location, ciel: `kurz ${form.courseType}` })
       try {
         const reg = formToPdfRegistration(form, location, podpisDna)
         const blob = await fillZiadostPDF(reg)
@@ -265,6 +276,7 @@ const Registracia = ({ location }: Props) => {
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Nastala chyba pri odosielaní. Skúste to znova.'
+      trackEvent('prihlaska_chyba', { pobocka: location, ciel: 'chyba servera' })
       setErrors({ submit: msg })
     } finally {
       setSubmitting(false)

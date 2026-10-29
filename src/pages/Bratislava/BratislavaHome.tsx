@@ -274,6 +274,7 @@ const BratislavaHome = () => {
             {/* Map */}
             <div
               onClick={() => setIsMapOpen(true)}
+              data-track="otvorenie_mapy"
               className="bg-gray-200 rounded-xl md:rounded-2xl overflow-hidden shadow-lg h-64 sm:h-80 md:h-96 w-full max-w-4xl cursor-pointer hover:shadow-2xl transition-shadow relative group"
             >
               <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-10 transition-all z-10 flex items-center justify-center">

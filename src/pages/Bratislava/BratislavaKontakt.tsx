@@ -104,6 +104,7 @@ const BratislavaKontakt = () => {
           <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
             <div 
               onClick={() => setIsMapOpen(true)}
+              data-track="otvorenie_mapy"
               className="relative h-full min-h-[500px] cursor-pointer group"
             >
               <iframe

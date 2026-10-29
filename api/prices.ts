@@ -1,21 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { withPrisma } from './lib/prisma.js'
 import { requireAuth, setCors } from './lib/auth.js'
+import { DEFAULT_PRICES } from './lib/prices.js'
 
-const DEFAULT_PRICES: Record<string, number> = {
-  malacky_B_standard:    1111,
-  malacky_B_friend:      1061,
-  malacky_B_student:     1050,
-  malacky_A1:             999,
-  malacky_A2:             999,
-  malacky_A:              999,
-  malacky_kondicne:        45,
-  malacky_osobitny:      1555,
-  bratislava_B_standard: 1111,
-  bratislava_B_welcome:   999,
-  bratislava_kondicne:     45,
-  bratislava_osobitny:   1555,
-}
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   setCors(res)

@@ -9,6 +9,7 @@ import Footer from './components/Footer'
 import LocationLayout from './components/LocationLayout'
 import CookieConsent from './components/CookieConsent'
 import HiringBanner from './components/HiringBanner'
+import ClickTracker from './components/ClickTracker'
 import Gdpr from './pages/Legal/Gdpr'
 import Cookies from './pages/Legal/Cookies'
 import ObchodnePodmienky from './pages/Legal/ObchodnePodmienky'
@@ -244,6 +245,7 @@ function App() {
         <Route path="/admin/terminy" element={<ProtectedRoute><AdminDates /></ProtectedRoute>} />
       </Routes>
       <Analytics />
+      <ClickTracker />
       <HiringBanner />
       <CookieConsent />
     </Router>

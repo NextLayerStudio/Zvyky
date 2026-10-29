@@ -53,6 +53,7 @@ const HiringBanner = () => {
           </p>
           <Link
             to={kontaktPath}
+            data-track="klik_hladame_lektora"
             className="text-xs sm:text-[13px] font-semibold text-zvyky-blue hover:underline"
           >
             Ozvi sa nám →
