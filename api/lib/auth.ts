@@ -26,6 +26,14 @@ function verifyJWT(token: string, secret: string): boolean {
   }
 }
 
+/**
+ * Secret for signing admin tokens. No fallback: the repo is (or was) public,
+ * so a hardcoded default would let anyone forge an admin token.
+ */
+export function getJwtSecret(): string | null {
+  return process.env.JWT_SECRET?.trim() || null
+}
+
 /** Call this at the start of any admin-only route handler */
 export function requireAuth(
   req: VercelRequest,
@@ -38,7 +46,11 @@ export function requireAuth(
     return
   }
 
-  const secret = process.env.JWT_SECRET || 'zvyky_secret_change_in_production'
+  const secret = getJwtSecret()
+  if (!secret) {
+    res.status(503).json({ error: 'JWT_SECRET is not set on the server' })
+    return
+  }
   const token  = authHeader.slice(7)
 
   if (!verifyJWT(token, secret)) {
