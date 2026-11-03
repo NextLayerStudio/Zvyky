@@ -2,7 +2,7 @@ import React from 'react'
 
 const LINKS = {
   instagram: 'https://www.instagram.com/autoskola.zvyky/',
-  facebook: 'https://www.facebook.com/profile.php?id=100075200562092',
+  facebook: 'https://www.facebook.com/profile.php?id=61558125997245',
   website: 'https://www.zvyky.sk/',
 } as const
 

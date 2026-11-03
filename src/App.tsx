@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { CourseDataProvider } from './context/CourseDataContext'
 import { Analytics } from '@vercel/analytics/react'
 import ScrollToTop from './components/ScrollToTop'
+import PageMeta from './components/PageMeta'
 import MalackyNavigation from './components/MalackyNavigation'
 import BratislavaNavigation from './components/BratislavaNavigation'
 import Footer from './components/Footer'
@@ -48,6 +49,7 @@ function App() {
     <CourseDataProvider>
     <Router>
       <ScrollToTop />
+      <PageMeta />
       <Routes>
         {/* Location Selector - No Nav/Footer */}
         <Route path="/" element={<LocationSelector />} />

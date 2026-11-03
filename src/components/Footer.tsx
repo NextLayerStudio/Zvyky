@@ -2,11 +2,11 @@ import { Link, useLocation } from 'react-router-dom'
 
 const SOCIAL_LINKS = {
   malacky: {
-    facebook: 'https://www.facebook.com/profile.php?id=100075200562092',
+    facebook: 'https://www.facebook.com/profile.php?id=61558125997245',
     instagram: 'https://www.instagram.com/autoskola.zvyky/',
   },
   bratislava: {
-    facebook: 'https://www.facebook.com/profile.php?id=100075200562092',
+    facebook: 'https://www.facebook.com/profile.php?id=61558125997245',
     instagram: 'https://www.instagram.com/autoskola.zvyky/',
   },
 } as const

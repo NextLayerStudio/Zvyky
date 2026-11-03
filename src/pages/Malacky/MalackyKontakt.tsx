@@ -118,7 +118,7 @@ const MalackyKontakt = () => {
               className="relative h-full min-h-[500px] cursor-pointer group"
             >
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2657.8!2d17.2326!3d48.4103!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476c8e3a8e8e8e8f%3A0x0!2sZ%C3%A1hor%C3%A1cka%2052%2F24%2C%20901%2001%20Malacky!5e0!3m2!1sen!2ssk!4v1234567890"
+                src="https://www.google.com/maps?q=Zvyky%20Auto%C5%A1kola%2C%20Z%C3%A1hor%C3%A1cka%2024%2C%20901%2001%20Malacky&output=embed"
                 width="100%"
                 height="100%"
                 style={{ border: 0, pointerEvents: 'none' }}
@@ -179,7 +179,7 @@ const MalackyKontakt = () => {
               </svg>
             </button>
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2657.8!2d17.2326!3d48.4103!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476c8e3a8e8e8e8f%3A0x0!2sZ%C3%A1hor%C3%A1cka%2052%2F24%2C%20901%2001%20Malacky!5e0!3m2!1sen!2ssk!4v1234567890"
+              src="https://www.google.com/maps?q=Zvyky%20Auto%C5%A1kola%2C%20Z%C3%A1hor%C3%A1cka%2024%2C%20901%2001%20Malacky&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0, borderRadius: '1rem' }}
