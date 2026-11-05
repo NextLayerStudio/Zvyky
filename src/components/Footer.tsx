@@ -9,9 +9,26 @@ const SOCIAL_LINKS = {
   bratislava: {
     facebook: 'https://www.facebook.com/profile.php?id=61558125997245',
     instagram: 'https://www.instagram.com/autoskola.zvyky/',
-    googleReview: 'https://www.google.com/search?hl=sk&q=Auto%C5%A1kola+Zvyky+Bratislava&ludocid=11461658681278168153#lrd=0x476c890629635607:0x9f0ffdd81a5b7c59,3',
+    /** Opens the write-review dialog on desktop Google Search */
+    googleReviewDesktop:
+      'https://www.google.com/search?hl=sk&q=Auto%C5%A1kola+Zvyky+Bratislava&ludocid=11461658681278168153#lrd=0x476c890629635607:0x9f0ffdd81a5b7c59,3',
+    /** Direct review form — reliable on phones (Search #lrd hash often does not on mobile) */
+    googleReviewMobile:
+      'https://search.google.com/local/writereview?placeid=ChIJB1ZjKQaJbEcRWXxbGtj9D58',
   },
 } as const
+
+function isMobileUserAgent(): boolean {
+  if (typeof navigator === 'undefined') return false
+  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+}
+
+function getGoogleReviewUrl(isBratislava: boolean): string {
+  if (!isBratislava) return SOCIAL_LINKS.malacky.googleReview
+  return isMobileUserAgent()
+    ? SOCIAL_LINKS.bratislava.googleReviewMobile
+    : SOCIAL_LINKS.bratislava.googleReviewDesktop
+}
 
 function SocialIconFacebook({ className }: { className?: string }) {
   return (
@@ -43,6 +60,7 @@ function IconGoogleStar({ className }: { className?: string }) {
 const Footer = () => {
   const location = useLocation()
   const isBratislava = location.pathname.startsWith('/bratislava')
+  const googleReviewUrl = getGoogleReviewUrl(isBratislava)
 
   return (
     <footer className="text-white mt-auto font-inter" style={{ backgroundColor: '#116584' }}>
@@ -140,7 +158,7 @@ const Footer = () => {
 
         <div className="border-t border-white/20 mt-8 pt-6 flex flex-col items-center gap-3">
           <a
-            href={isBratislava ? SOCIAL_LINKS.bratislava.googleReview : SOCIAL_LINKS.malacky.googleReview}
+            href={googleReviewUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-white text-[#116584] hover:bg-white/90 font-semibold text-sm md:text-base px-5 py-2.5 rounded-full transition-colors"
