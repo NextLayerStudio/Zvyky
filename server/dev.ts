@@ -115,4 +115,10 @@ createServer((req: IncomingMessage, rawRes: ServerResponse) => {
     console.warn('⚠️  DATABASE_URL is not set — registrations, prices and dates API will fail.')
     console.warn('   Copy env.example to .env and add your PostgreSQL connection string.')
   }
+  if (!process.env.JWT_SECRET?.trim()) {
+    console.warn('⚠️  JWT_SECRET is not set — admin login and saving prices/dates will fail (503).')
+  }
+  if (!process.env.ADMIN_PASSWORD?.trim()) {
+    console.warn('⚠️  ADMIN_PASSWORD is not set — /admin/login will not work locally.')
+  }
 })

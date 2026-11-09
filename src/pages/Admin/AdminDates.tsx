@@ -7,11 +7,12 @@ const courseColors: Record<string, { bg: string; text: string }> = {
   A1: { bg: '#116584', text: '#fff' },
   A2: { bg: '#0284c7', text: '#fff' },
   A:  { bg: '#0c4a6e', text: '#fff' },
+  'B-EN': { bg: '#ea580c', text: '#fff' },
 }
 
 const COURSE_TYPES_BY_LOCATION: Record<string, string[]> = {
   Malacky:    ['B', 'A1', 'A2', 'A'],
-  Bratislava: ['B'],
+  Bratislava: ['B', 'B-EN'],
 }
 
 const emptyForm: Omit<CourseDate, 'id'> = {

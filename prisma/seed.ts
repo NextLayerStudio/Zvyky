@@ -12,7 +12,9 @@ const DEFAULT_PRICES: Record<string, number> = {
   malacky_kondicne:        45,
   malacky_osobitny:      1555,
   bratislava_B_standard: 1111,
-  bratislava_B_welcome:   999,
+  bratislava_B_friend:   1061,
+  bratislava_B_student:  1050,
+  bratislava_B_english:  1111,
   bratislava_kondicne:     45,
   bratislava_osobitny:   1555,
 }

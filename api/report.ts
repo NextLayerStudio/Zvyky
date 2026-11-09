@@ -50,6 +50,7 @@ const PAGE_NAMES: Record<string, string> = {
   '/bratislava': 'Bratislava – domov',
   '/bratislava/kurzy': 'Bratislava – prehľad kurzov',
   '/bratislava/kurzy/b': 'Bratislava – kurz B (auto)',
+  '/bratislava/kurzy/b-en': 'Bratislava – kurz B v angličtine',
   '/bratislava/vozidla': 'Bratislava – vozidlá',
   '/bratislava/dokumenty': 'Bratislava – dokumenty na stiahnutie',
   '/bratislava/kontakt': 'Bratislava – kontakt',

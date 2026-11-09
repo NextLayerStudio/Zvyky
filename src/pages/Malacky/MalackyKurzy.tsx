@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useCourseData } from '../../context/CourseDataContext'
+import CoursePrice from '../../components/CoursePrice'
 
 const formatDate = (d: string) =>
   new Date(d).toLocaleDateString('sk-SK', { day: 'numeric', month: 'long', year: 'numeric' })
@@ -68,7 +69,9 @@ const MalackyKurzy = () => {
                   {/* Standard Price */}
                   <div className="text-center py-3 border-2 border-gray-200 rounded-xl hover:border-zvyky-blue transition-colors">
                     <div className="text-xs text-gray-600 font-semibold uppercase tracking-wide mb-1">Štandardná cena</div>
-                    <div className="text-2xl font-bold text-black">{prices.malacky_B_standard} €</div>
+                    <div className="text-2xl font-bold text-black">
+                      <CoursePrice amount={prices.malacky_B_standard} suffix=" €" />
+                    </div>
                   </div>
                   
                   {/* Bring a Friend */}
@@ -79,7 +82,9 @@ const MalackyKurzy = () => {
                       </svg>
                       <div className="text-xs font-semibold uppercase tracking-wide">Priveď priateľa</div>
                     </div>
-                    <div className="text-center text-xl font-bold">{prices.malacky_B_friend} €</div>
+                    <div className="text-center text-xl font-bold">
+                      <CoursePrice amount={prices.malacky_B_friend} suffix=" €" />
+                    </div>
                     <div className="text-xs opacity-90 text-center">/ osobu</div>
                   </div>
                   
@@ -91,7 +96,9 @@ const MalackyKurzy = () => {
                       </svg>
                       <div className="text-xs font-semibold uppercase tracking-wide">Študent</div>
                     </div>
-                    <div className="text-center text-xl font-bold">{prices.malacky_B_student} €</div>
+                    <div className="text-center text-xl font-bold">
+                      <CoursePrice amount={prices.malacky_B_student} suffix=" €" />
+                    </div>
                     <div className="text-xs opacity-90 text-center">s preukazom</div>
                   </div>
                 </div>
@@ -134,7 +141,9 @@ const MalackyKurzy = () => {
                   Viac informácií
                 </Link>
               </div>
-              <div className="text-2xl font-bold text-black">{prices.malacky_A1} €</div>
+              <div className="text-2xl font-bold text-black">
+                <CoursePrice amount={prices.malacky_A1} suffix=" €" />
+              </div>
             </div>
           </div>
 
@@ -161,7 +170,9 @@ const MalackyKurzy = () => {
                   Viac informácií
                 </Link>
               </div>
-              <div className="text-2xl font-bold text-black">{prices.malacky_A2} €</div>
+              <div className="text-2xl font-bold text-black">
+                <CoursePrice amount={prices.malacky_A2} suffix=" €" />
+              </div>
             </div>
           </div>
 
@@ -189,7 +200,9 @@ const MalackyKurzy = () => {
                   Viac informácií
                 </Link>
               </div>
-              <div className="text-2xl font-bold text-black">{prices.malacky_A} €</div>
+              <div className="text-2xl font-bold text-black">
+                <CoursePrice amount={prices.malacky_A} suffix=" €" />
+              </div>
             </div>
           </div>
 
@@ -215,7 +228,9 @@ const MalackyKurzy = () => {
                   Viac informácií
                 </Link>
               </div>
-              <div className="text-2xl font-bold text-black">{prices.malacky_kondicne} €</div>
+              <div className="text-2xl font-bold text-black">
+                <CoursePrice amount={prices.malacky_kondicne} suffix=" €" />
+              </div>
             </div>
           </div>
 
@@ -242,7 +257,9 @@ const MalackyKurzy = () => {
                   Viac informácií
                 </Link>
               </div>
-              <div className="text-2xl font-bold text-black">{prices.malacky_osobitny} €</div>
+              <div className="text-2xl font-bold text-black">
+                <CoursePrice amount={prices.malacky_osobitny} suffix=" €" />
+              </div>
             </div>
           </div>
         </div>

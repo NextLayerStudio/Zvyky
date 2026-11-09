@@ -15,7 +15,9 @@ export interface Prices {
   malacky_osobitny:   number
   // Bratislava
   bratislava_B_standard: number
-  bratislava_B_welcome:  number
+  bratislava_B_friend:   number
+  bratislava_B_student:  number
+  bratislava_B_english:  number
   bratislava_kondicne:   number
   bratislava_osobitny:   number
 }
@@ -30,7 +32,9 @@ export const DEFAULT_PRICES: Prices = {
   malacky_kondicne:        45,
   malacky_osobitny:      1555,
   bratislava_B_standard: 1111,
-  bratislava_B_welcome:   999,
+  bratislava_B_friend:   1061,
+  bratislava_B_student:  1050,
+  bratislava_B_english:  1111,
   bratislava_kondicne:     45,
   bratislava_osobitny:   1555,
 }
@@ -105,16 +109,43 @@ interface CourseDataContextValue {
   refetchRegistrations:     () => Promise<void>
 
   loading: boolean
+  /** False until /api/prices has responded; use to avoid flashing DEFAULT_PRICES on first visit. */
+  pricesReady: boolean
 }
 
 const CourseDataContext = createContext<CourseDataContextValue | null>(null)
 
+const PRICES_CACHE_KEY = 'zvyky_course_prices_v1'
+
+function mergePrices(partial: Partial<Prices> | null | undefined): Prices {
+  return { ...DEFAULT_PRICES, ...(partial ?? {}) }
+}
+
+function readCachedPrices(): Prices | null {
+  try {
+    const raw = localStorage.getItem(PRICES_CACHE_KEY)
+    if (!raw) return null
+    return mergePrices(JSON.parse(raw) as Partial<Prices>)
+  } catch {
+    return null
+  }
+}
+
+function writeCachedPrices(prices: Prices) {
+  try {
+    localStorage.setItem(PRICES_CACHE_KEY, JSON.stringify(prices))
+  } catch {
+    // private mode / quota — ignore
+  }
+}
+
 // ─── Provider ──────────────────────────────────────────────────────────────────
 export const CourseDataProvider = ({ children }: { children: React.ReactNode }) => {
-  const [prices,        setPricesState]        = useState<Prices>(DEFAULT_PRICES)
+  const [prices,        setPricesState]        = useState<Prices>(() => readCachedPrices() ?? DEFAULT_PRICES)
   const [dates,         setDatesState]         = useState<CourseDate[]>([])
   const [registrations, setRegistrationsState] = useState<Registration[]>([])
   const [loading,       setLoading]            = useState(true)
+  const [pricesReady,   setPricesReady]        = useState(() => readCachedPrices() !== null)
 
   // ── Fetch public data on mount ─────────────────────────────────────────────
   useEffect(() => {
@@ -123,10 +154,15 @@ export const CourseDataProvider = ({ children }: { children: React.ReactNode }) 
       fetch('/api/dates').then(r => r.json()).catch(() => []),
     ])
       .then(([pricesData, datesData]: [Partial<Prices>, unknown]) => {
-        setPricesState({ ...DEFAULT_PRICES, ...(pricesData as Prices) })
+        const merged = mergePrices(pricesData as Partial<Prices>)
+        setPricesState(merged)
+        writeCachedPrices(merged)
         setDatesState(Array.isArray(datesData) ? datesData : [])
       })
-      .finally(() => setLoading(false))
+      .finally(() => {
+        setPricesReady(true)
+        setLoading(false)
+      })
   }, [])
 
   // ── Registrations (admin only) ─────────────────────────────────────────────
@@ -154,6 +190,8 @@ export const CourseDataProvider = ({ children }: { children: React.ReactNode }) 
       const body = await res.json().catch(() => ({})) as { error?: string; detail?: string }
       throw new Error(body.detail ?? body.error ?? `Server error ${res.status}`)
     }
+    writeCachedPrices(p)
+    setPricesReady(true)
   }
 
   // ── Dates ──────────────────────────────────────────────────────────────────
@@ -227,6 +265,7 @@ export const CourseDataProvider = ({ children }: { children: React.ReactNode }) 
       dates,     addDate, updateDate, deleteDate,
       registrations, addRegistration, updateRegistrationStatus, refetchRegistrations,
       loading,
+      pricesReady,
     }}>
       {children}
     </CourseDataContext.Provider>

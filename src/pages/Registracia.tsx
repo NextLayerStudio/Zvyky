@@ -55,10 +55,16 @@ const COURSE_OPTIONS: Record<'Malacky' | 'Bratislava', { value: string; label: s
   ],
   Bratislava: [
     { value: 'B',         label: 'B – Osobné vozidlo do 3,5 t.' },
+    { value: 'B-EN',      label: 'B v angličtine / Course B in English' },
     { value: 'Kondičné',  label: 'Kondičné jazdy' },
     { value: 'Osobitný',  label: 'Osobitný výcvik' },
   ],
 }
+
+const isCourseB = (courseType: string) => courseType === 'B' || courseType === 'B-EN'
+
+/** Licence group written into the official application (B-EN is still group B). */
+const licenceGroup = (courseType: string) => (courseType === 'B-EN' ? 'B' : courseType)
 
 const BLANK: FormState = {
   email: '', phone: '', courseType: 'B',
@@ -122,7 +128,7 @@ function formToPdfRegistration(
     psc: form.psc,
     drzitelSkupiny: form.drzitelSkupiny,
     drzitelPreukazu: form.drzitelPreukazu,
-    ziadamSkupiny: form.courseType,
+    ziadamSkupiny: licenceGroup(form.courseType),
     zakladNa: form.zakladNa,
     studujeNaSlovensku: form.studujeNaSlovensku === '' ? null : form.studujeNaSlovensku === 'ano',
     podpisVMeste: form.podpisVMeste,
@@ -210,7 +216,7 @@ const Registracia = ({ location }: Props) => {
       if (!form[f as keyof FormState]) errs[f] = 'Povinné pole'
     })
     if (!form.studujeNaSlovensku) errs.studujeNaSlovensku = 'Vyberte áno alebo nie'
-    if (form.courseType === 'B' && !vzdelanieOk) {
+    if (isCourseB(form.courseType) && !vzdelanieOk) {
       errs.vzdelanieOk = 'Potvrďte, že doklad o vzdelaní predložíte'
     }
     if (form.isMinor) {
@@ -252,7 +258,7 @@ const Registracia = ({ location }: Props) => {
         psc: form.psc,
         drzitelSkupiny: form.drzitelSkupiny,
         drzitelPreukazu: form.drzitelPreukazu,
-        ziadamSkupiny: form.courseType,
+        ziadamSkupiny: licenceGroup(form.courseType),
         zakladNa: form.zakladNa,
         studujeNaSlovensku: form.studujeNaSlovensku === 'ano',
         podpisVMeste: form.podpisVMeste,
@@ -316,7 +322,7 @@ const Registracia = ({ location }: Props) => {
             Budeme Vás kontaktovať na <strong>{form.email}</strong> alebo telefonicky s ďalšími informáciami k kurzu.
           </p>
 
-          {form.courseType === 'B' && (
+          {isCourseB(form.courseType) && (
             <div className="mb-6">
               <VzdelanieNotice variant="compact" />
             </div>
@@ -466,7 +472,7 @@ const Registracia = ({ location }: Props) => {
                 </select>
               </div>
             </div>
-            {form.courseType === 'B' && (
+            {isCourseB(form.courseType) && (
               <div className="mt-5">
                 <VzdelanieNotice variant="compact" />
               </div>
@@ -669,7 +675,7 @@ const Registracia = ({ location }: Props) => {
             súhlasíte so spracovaním osobných údajov.
           </div>
 
-          {form.courseType === 'B' && (
+          {isCourseB(form.courseType) && (
             <label className={`flex items-start gap-3 p-4 rounded-2xl border-2 cursor-pointer transition-all bg-white ${
               vzdelanieOk ? 'border-sky-400 bg-sky-50/50' : errors.vzdelanieOk ? 'border-red-300' : 'border-gray-200'
             }`}>

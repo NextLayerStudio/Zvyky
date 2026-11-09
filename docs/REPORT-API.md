@@ -105,7 +105,7 @@ Zdroj: databáza webu. **Žiadne osobné údaje** (mená, e-maily, telefóny, ro
 | `profil_uchadzacov.zaklad_ziadosti[]` | `{ zaklad, pocet }` – Vodičský kurz a skúška / Osobitná skúška / Osobitný výcvik |
 | `zoznam[]` | anonymný zoznam: `{ id, datum, hodina, pobocka, kurz, stav, maloletý, preferovany_termin }` |
 
-**Kódy kurzov:** `B` = auto (osobné vozidlo do 3,5 t) · `A1` = motocykel do 125 cm³ · `A2` = motocykel do 35 kW · `A` = motocykel bez obmedzenia · `Kondičné` = kondičné jazdy (pre ľudí, čo už vodičák majú) · `Osobitný` = osobitný výcvik. Motorky (A1, A2, A) ponúka len pobočka Malacky.
+**Kódy kurzov:** `B` = auto (osobné vozidlo do 3,5 t) · `B-EN` = kurz B v angličtine (len Bratislava, s anglickou učebnicou) · `A1` = motocykel do 125 cm³ · `A2` = motocykel do 35 kW · `A` = motocykel bez obmedzenia · `Kondičné` = kondičné jazdy (pre ľudí, čo už vodičák majú) · `Osobitný` = osobitný výcvik. Motorky (A1, A2, A) ponúka len pobočka Malacky.
 
 ---
 
@@ -194,7 +194,7 @@ Kliknutia na telefón a e-mail sú dôležité – veľa ľudí sa autoškole oz
 | Pole | Význam |
 |---|---|
 | `nadchadzajuce_terminy[]` | `{ pobocka, kurz, zaciatok, popis }` – aktívne termíny kurzov od dnes ďalej |
-| `ceny_eur` | aktuálne ceny v €, kľúč `pobocka_kurz_variant` (napr. `malacky_B_student` = študentská cena B v Malackách, `bratislava_B_welcome` = uvítacia cena B v Bratislave) |
+| `ceny_eur` | aktuálne ceny v €, kľúč `pobocka_kurz_variant` (napr. `malacky_B_student` = študentská cena B v Malackách, `bratislava_B_friend` = cena B „priveď priateľa“ v Bratislave, `bratislava_B_english` = kurz B v angličtine). Starý kľúč `bratislava_B_welcome` sa už na webe nepoužíva. |
 
 ---
 

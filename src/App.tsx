@@ -19,6 +19,7 @@ import LocationSelector from './pages/LocationSelector'
 import BratislavaHome from './pages/Bratislava/BratislavaHome'
 import BratislavaKurzy from './pages/Bratislava/BratislavaKurzy'
 import BratislavaKurzBDetail from './pages/Bratislava/BratislavaKurzBDetail'
+import BratislavaKurzBEnglish from './pages/Bratislava/BratislavaKurzBEnglish'
 import BratislavaVozidla from './pages/Bratislava/BratislavaVozidla'
 import BratislavaDokumenty from './pages/Bratislava/BratislavaDokumenty'
 import BratislavaKontakt from './pages/Bratislava/BratislavaKontakt'
@@ -83,6 +84,16 @@ function App() {
             <BratislavaNavigation />
             <main className="flex-grow">
               <BratislavaKurzBDetail />
+            </main>
+            <Footer />
+          </div>
+        } />
+
+        <Route path="/bratislava/kurzy/b-en" element={
+          <div className="min-h-screen flex flex-col">
+            <BratislavaNavigation />
+            <main className="flex-grow">
+              <BratislavaKurzBEnglish />
             </main>
             <Footer />
           </div>

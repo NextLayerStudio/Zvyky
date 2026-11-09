@@ -22,6 +22,10 @@ const META: Record<string, { title: string; description: string }> = {
     title: `Vodičák skupiny B v Bratislave | Autoškola Zvyky`,
     description: 'Kurz vodičského preukazu skupiny B v autoškole Zvyky na Záhradníckej ulici v Bratislave. Priebeh kurzu, cena a prihláška.',
   },
+  '/bratislava/kurzy/b-en': {
+    title: `Driving licence B in English, Bratislava | Autoškola Zvyky`,
+    description: 'Group B driving course in English at Autoškola Zvyky, Záhradnícka street, Bratislava. English textbook included. Course details and price.',
+  },
   '/bratislava/vozidla': {
     title: `Výcvikové vozidlá | Autoškola Zvyky ${BA}`,
     description: 'Autá, na ktorých sa v autoškole Zvyky v Bratislave učíte šoférovať.',

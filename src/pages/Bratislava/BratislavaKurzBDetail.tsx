@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useCourseData } from '../../context/CourseDataContext'
 import VzdelanieNotice from '../../components/VzdelanieNotice'
+import CoursePrice from '../../components/CoursePrice'
 
 const BratislavaKurzBDetail = () => {
   const { prices } = useCourseData()
@@ -28,7 +29,9 @@ const BratislavaKurzBDetail = () => {
               </div>
               <div className="bg-gradient-to-br from-zvyky-blue to-blue-600 rounded-2xl shadow-lg p-6 text-white">
                 <div className="text-sm font-semibold uppercase tracking-wide mb-2 text-white/90">Cena</div>
-                <div className="text-3xl md:text-4xl font-bold">{prices.bratislava_B_standard} €</div>
+                <div className="text-3xl md:text-4xl font-bold">
+                  <CoursePrice amount={prices.bratislava_B_standard} suffix=" €" />
+                </div>
               </div>
             </div>
           </div>

@@ -22,8 +22,10 @@ const MALACKY_FIELDS: PriceField[] = [
 ]
 
 const BRATISLAVA_FIELDS: PriceField[] = [
-  { key: 'bratislava_B_standard', label: 'Kurz B', sublabel: 'Pôvodná cena (preškrtnutá)', color: '#6b7280', badgeColor: '#6b7280' },
-  { key: 'bratislava_B_welcome',  label: 'Kurz B', sublabel: '⚡ Uvítacia cena',           color: '#ea580c', badgeColor: '#ea580c' },
+  { key: 'bratislava_B_standard', label: 'Kurz B', sublabel: 'Štandardná cena',     color: '#00AEEF', badgeColor: '#00AEEF' },
+  { key: 'bratislava_B_friend',   label: 'Kurz B', sublabel: 'Priveď priateľa',     color: '#0284c7', badgeColor: '#0284c7' },
+  { key: 'bratislava_B_student',  label: 'Kurz B', sublabel: 'Zľava pre študentov', color: '#16a34a', badgeColor: '#16a34a' },
+  { key: 'bratislava_B_english',  label: 'Kurz B EN', sublabel: 'Kurz B v angličtine', color: '#ea580c', badgeColor: '#ea580c' },
   { key: 'bratislava_kondicne',   label: 'Kondičné jazdy', sublabel: 'Cena / 60 min',     color: '#7c3aed', badgeColor: '#7c3aed' },
   { key: 'bratislava_osobitny',   label: 'Osobitný výcvik', sublabel: 'Štandardná cena',  color: '#dc2626', badgeColor: '#dc2626' },
 ]
@@ -185,7 +187,7 @@ const AdminPrices = () => {
           <div className="flex items-center gap-3 mb-5">
             <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm font-bold" style={{ backgroundColor: '#00AEEF' }}>B</div>
             <h3 className="text-lg font-bold text-gray-800">Bratislava</h3>
-            <span className="text-xs text-gray-400 bg-gray-100 px-2.5 py-1 rounded-full">{BRATISLAVA_FIELDS.length} ceny</span>
+            <span className="text-xs text-gray-400 bg-gray-100 px-2.5 py-1 rounded-full">{BRATISLAVA_FIELDS.length} cien</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
             {BRATISLAVA_FIELDS.map(f => (
